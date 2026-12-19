@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createSupabaseServerClient } from '@/lib/supabase-server'
 
+export const runtime = 'edge'
+
 // Server-side proxy that hides the internal backend URL from the browser.
 // Verifies Supabase session before forwarding to Spring Boot.
 export async function POST(request: NextRequest) {
