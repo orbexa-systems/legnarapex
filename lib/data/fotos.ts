@@ -1,5 +1,5 @@
 import { supabase } from '@/lib/supabase'
-import { adminSupabase } from '@/lib/supabase-admin'
+import { getAdminSupabase } from '@/lib/supabase-admin'
 
 export type Photo = {
   id: string
@@ -92,7 +92,7 @@ export async function getPhotosByCode(code: string): Promise<Photo[]> {
 }
 
 export async function getPhotosAdmin(): Promise<PhotoWithLocation[]> {
-  const { data, error } = await adminSupabase
+  const { data, error } = await getAdminSupabase()
     .from('photos')
     .select(`${PUBLIC_FIELDS}, locations(name)`)
     .order('photo_date', { ascending: true })

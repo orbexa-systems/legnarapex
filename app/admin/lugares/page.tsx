@@ -1,4 +1,4 @@
-import { adminSupabase } from '@/lib/supabase-admin'
+import { getAdminSupabase } from '@/lib/supabase-admin'
 import GestionLugares from '@/components/admin/GestionLugares'
 import type { TrackLocation } from '@/lib/data/lugares'
 
@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Lugares — Admin Legnar Apex' }
 
 async function getAllLocations(): Promise<TrackLocation[]> {
-  const { data, error } = await adminSupabase
+  const { data, error } = await getAdminSupabase()
     .from('locations')
     .select('*')
     .order('name')

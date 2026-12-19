@@ -9,6 +9,7 @@
     "binding": "ASSETS"
   },
   "vars": {
-    "R2_PUBLIC_URL": "https://pub-377ca3a552834e7b8b7cc7c7cde92ca9.r2.dev"
+    "R2_PUBLIC_URL": "https://pub-377ca3a552834e7b8b7cc7c7cde92ca9.r2.dev",
+    "API_URL": "https://legnarapex-backend-production.up.railway.app"
   }
 }
