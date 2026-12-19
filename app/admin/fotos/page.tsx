@@ -7,7 +7,10 @@ export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Fotos — Admin Legnar Apex' }
 
 export default async function AdminFotosPage() {
-  const [lugares, fotos] = await Promise.all([getLocations(), getPhotosAdmin()])
+  const [lugares, fotos] = await Promise.all([
+    getLocations().catch(() => []),
+    getPhotosAdmin().catch(() => []),
+  ])
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-8">

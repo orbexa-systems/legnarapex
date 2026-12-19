@@ -15,7 +15,7 @@ async function getAllLocations(): Promise<TrackLocation[]> {
 }
 
 export default async function AdminLugaresPage() {
-  const lugares = await getAllLocations()
+  const lugares = await getAllLocations().catch(() => [])
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-8">
