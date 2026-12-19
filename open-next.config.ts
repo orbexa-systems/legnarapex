@@ -1,6 +1,5 @@
-import type { OpenNextConfig } from "@opennextjs/cloudflare"
-
-const config: OpenNextConfig = {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const config: any = {
   default: {
     override: {
       wrapper: "cloudflare-node",
@@ -11,6 +10,7 @@ const config: OpenNextConfig = {
       queue: "dummy",
     },
   },
+  edgeExternals: ["node:crypto"],
   middleware: {
     external: true,
     override: {
