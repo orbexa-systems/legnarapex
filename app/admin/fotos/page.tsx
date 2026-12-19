@@ -3,6 +3,7 @@ import { getPhotosAdmin } from '@/lib/data/fotos'
 import SubidaFotos from '@/components/admin/SubidaFotos'
 import ListaFotos from '@/components/admin/ListaFotos'
 
+export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Fotos — Admin Legnar Apex' }
 
 export default async function AdminFotosPage() {

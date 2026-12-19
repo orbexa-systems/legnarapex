@@ -2,6 +2,8 @@ import { createSupabaseServerClient } from '@/lib/supabase-server'
 import Sidebar from '@/components/admin/Sidebar'
 import { version } from '../../package.json'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata = {
   title: 'Admin — Legnar Apex',
 }
