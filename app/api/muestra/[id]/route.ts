@@ -1,6 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { readFile } from 'fs/promises'
-import path from 'path'
 
 const ALLOWED = new Set(['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19'])
 
@@ -11,19 +9,26 @@ export async function GET(
   const { id } = await params
   if (!ALLOWED.has(id)) return new NextResponse('Not found', { status: 404 })
 
-  const filePath = path.join(process.cwd(), 'private', 'muestra', `muestra-${id}.jpg`)
+  const r2Base = process.env.R2_PUBLIC_URL
+  if (!r2Base) return new NextResponse('Server error', { status: 500 })
 
+  let r2Response: Response
   try {
-    const file = await readFile(filePath)
-    return new NextResponse(file, {
-      headers: {
-        'Content-Type': 'image/jpeg',
-        'Content-Disposition': 'inline',
-        'Cache-Control': 'no-store',
-        'X-Content-Type-Options': 'nosniff',
-      },
-    })
+    r2Response = await fetch(`${r2Base}/muestra/muestra-${id}.jpg`)
   } catch {
-    return new NextResponse('Not found', { status: 404 })
+    return new NextResponse('Not found', { status: 502 })
   }
+
+  if (!r2Response.ok) {
+    return new NextResponse('Not found', { status: r2Response.status })
+  }
+
+  return new NextResponse(r2Response.body, {
+    headers: {
+      'Content-Type': 'image/jpeg',
+      'Content-Disposition': 'inline',
+      'Cache-Control': 'public, s-maxage=604800, stale-while-revalidate=86400',
+      'X-Content-Type-Options': 'nosniff',
+    },
+  })
 }
