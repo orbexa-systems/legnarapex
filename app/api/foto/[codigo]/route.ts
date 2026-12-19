@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase'
 
-export const runtime = 'edge'
-// tells Next.js App Router to cache each unique URL at Vercel's CDN edge for 7 days
 export const revalidate = 604800
 
 export async function GET(
@@ -34,7 +32,8 @@ export async function GET(
 
   const contentType = r2Response.headers.get('Content-Type') ?? 'image/jpeg'
 
-  return new NextResponse(r2Response.body, {
+  const buffer = await r2Response.arrayBuffer()
+  return new NextResponse(buffer, {
     headers: {
       'Content-Type': contentType,
       'Content-Disposition': 'inline',

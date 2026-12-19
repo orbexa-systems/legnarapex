@@ -1,8 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { getAllPhotos, type PhotosByCriteriaParams } from '@/lib/data/fotos'
 
-export const runtime = 'edge'
-
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url)
 
