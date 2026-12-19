@@ -1,18 +1,8 @@
 'use server'
 
-import { adminSupabase } from '@/lib/supabase-admin'
-import { createSupabaseServerClient } from '@/lib/supabase-server'
-
-async function requireAuth() {
-  const supabase = await createSupabaseServerClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) throw new Error('No autorizado')
-  return user
-}
+import { getAdminSupabase } from '@/lib/supabase-admin'
 
 export async function eliminarFoto(id: string): Promise<void> {
-  await requireAuth()
-
   const apiUrl = process.env.API_URL
 
   if (apiUrl) {
@@ -26,12 +16,11 @@ export async function eliminarFoto(id: string): Promise<void> {
     }
   } else {
     // Fallback: deletes from DB only — R2 object will be orphaned until backend is configured
-    const { error } = await adminSupabase.from('photos').delete().eq('id', id)
+    const { error } = await getAdminSupabase().from('photos').delete().eq('id', id)
     if (error) throw new Error(error.message)
   }
 }
 
 export async function eliminarFotos(ids: string[]): Promise<void> {
-  await requireAuth()
   await Promise.all(ids.map((id) => eliminarFoto(id)))
 }
