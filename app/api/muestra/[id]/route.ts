@@ -25,7 +25,8 @@ export async function GET(
     return new NextResponse('Not found', { status: r2Response.status })
   }
 
-  return new NextResponse(r2Response.body, {
+  const buffer = await r2Response.arrayBuffer()
+  return new NextResponse(buffer, {
     headers: {
       'Content-Type': 'image/jpeg',
       'Content-Disposition': 'inline',
